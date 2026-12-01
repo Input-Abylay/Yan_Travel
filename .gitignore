@@ -1,0 +1,7 @@
+# База создаётся автоматически из database/schema.sql и database/seed.sql
+database/*.sqlite
+database/*.sqlite-journal
+uploads/avatars/*
+uploads/tours/*
+!uploads/**/.gitkeep
+.DS_Store
