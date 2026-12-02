@@ -1,0 +1,5 @@
+# В папке загрузок PHP не выполняется — даже если кто-то загрузит файл .php
+php_flag engine off
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

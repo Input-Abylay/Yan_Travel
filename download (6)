@@ -1,0 +1,11 @@
+# Защита для Apache-хостинга
+Options -Indexes
+DirectoryIndex index.php
+
+# Служебные папки и файлы недоступны из браузера
+RedirectMatch 404 ^/(.*/)?(includes|database|tests)(/|$)
+<FilesMatch "\.(sqlite|sql|md|log)$">
+    Require all denied
+</FilesMatch>
+
+ErrorDocument 404 /index.php
