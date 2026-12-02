@@ -66,11 +66,17 @@ All requests go to `api/vercel.php`, which reuses `router.php` exactly like `php
 so internal folders stay closed.
 
 1. Import the GitHub repository in Vercel, Framework Preset: **Other**, leave build and output settings empty.
-2. Deploy. Every push to `main` redeploys the site automatically.
+2. In **Settings → Environment Variables** add `APP_SECRET` — a random string of at least 32 characters
+   (for example, the output of `openssl rand -hex 32`).
+3. Deploy. Every push to `main` redeploys the site automatically.
+
+Vercel runs several independent copies of the site, so file-based sessions do not work there
+(login fails with "form expired"). On Vercel the session is stored in a cookie signed with HMAC-SHA256
+using `APP_SECRET` (`includes/session_cookie.php`): the browser can read it but cannot forge it.
 
 Vercel's file system is read-only, so on Vercel the database and uploaded photos are stored in `/tmp`
-(`includes/config.php`). The database is recreated from `seed.sql` when Vercel starts a new instance,
-so changes made on the demo site are temporary.
+(`includes/config.php`). Each copy of the site has its own database, recreated from `seed.sql` when Vercel
+starts it, so changes made on the demo site (bookings, edits in the admin panel, new accounts) are temporary.
 
 ---
 
@@ -112,6 +118,7 @@ Yan_Travel/
 │   ├── config.php       Settings and business rules (discounts, limits, status transitions)
 │   ├── db.php           PDO + SQLite, automatic database creation, transactions
 │   ├── auth.php         Sessions, roles, CSRF, brute-force protection
+│   ├── session_cookie.php  Signed cookie sessions for Vercel
 │   ├── validation.php   Server-side validation, safe file uploads
 │   ├── tours.php        Search, filters, tour CRUD
 │   ├── bookings.php     Booking business logic

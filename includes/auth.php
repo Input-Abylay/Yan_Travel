@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/session_cookie.php';
 
 function startSession(): void
 {
@@ -21,6 +22,10 @@ function startSession(): void
         'samesite' => 'Lax',      // cookie не уходит с чужих сайтов при POST
         'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
     ]);
+    // На Vercel файлы сессий не общие для копий сайта — храним сессию в подписанной cookie
+    if (IS_VERCEL && ($secret = cookieSessionSecret()) !== null) {
+        useCookieSession($secret);
+    }
     session_start();
 
     // Сессия истекает после 2 часов бездействия
