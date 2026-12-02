@@ -59,6 +59,19 @@ The login page has "fill in" buttons for the demo accounts.
 3. On Apache, `.htaccess` blocks access to `includes/`, `database/`, `tests/` and to `.sqlite/.sql` files;
    PHP execution is disabled in `uploads/`. On nginx, add equivalent `location ... { deny all; }` rules.
 
+#### Vercel
+
+Vercel has no built-in PHP, so the project uses the community runtime `vercel-php` (see `vercel.json`).
+All requests go to `api/vercel.php`, which reuses `router.php` exactly like `php -S` does locally,
+so internal folders stay closed.
+
+1. Import the GitHub repository in Vercel, Framework Preset: **Other**, leave build and output settings empty.
+2. Deploy. Every push to `main` redeploys the site automatically.
+
+Vercel's file system is read-only, so on Vercel the database and uploaded photos are stored in `/tmp`
+(`includes/config.php`). The database is recreated from `seed.sql` when Vercel starts a new instance,
+so changes made on the demo site are temporary.
+
 ---
 
 ## Project structure
