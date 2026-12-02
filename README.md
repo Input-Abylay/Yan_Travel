@@ -15,7 +15,7 @@ and SQL reports, and run automated tests.
 
 | Member | Area | Main files |
 |---|---|---|
-| Member 1 | Database, server-side logic, security, JSON API | `database/`, `includes/`, `api/`, `router.php`, `.htaccess` |
+| Shakarbekov Zhakhongir | Database, server-side logic, security, JSON API | `database/`, `includes/`, `api/`, `router.php`, `.htaccess` |
 | Member 2 | User-facing part: pages, forms, AJAX catalog, booking, profile | root `*.php` pages, `js/` (except admin scripts), `images/` |
 | Abylay Almaskhanov | Admin panel, SQL reports, testing, styles and responsive layout | `admin/`, `js/admin*.js`, `tests/`, `TESTING.md`, `css/` |
 
