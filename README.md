@@ -125,7 +125,8 @@ Yan_Travel/
 │   ├── test_cases.php   30 automated tests
 │   └── run.php          Command-line runner
 ├── uploads/             Uploaded avatars and tour photos
-├── router.php           Router for `php -S` (blocks internal folders)
+├── router.php           Router for `php -S` and Vercel (blocks internal folders)
+├── vercel.json          Vercel deployment (PHP runtime, all requests → api/vercel.php)
 ├── .htaccess            Same protection for Apache
 ├── TESTING.md           Test cases and error-handling demonstration
 └── README.md
